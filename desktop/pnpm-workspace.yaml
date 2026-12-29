@@ -1,0 +1,9 @@
+# build.mjs unpacks Electron itself, and node-pty comes ready built: neither needs to run anything when it's installed.
+allowBuilds:
+  electron: false
+  electron-winstaller: false
+  node-pty: false
+ignoredBuiltDependencies:
+  - electron
+  - electron-winstaller
+  - node-pty

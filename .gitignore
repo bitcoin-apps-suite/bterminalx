@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vercel
+.env*
+desktop/page/
+desktop/local-only/
+desktop/release/

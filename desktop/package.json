@@ -1,0 +1,89 @@
+{
+  "name": "bterminalx-desktop",
+  "productName": "bTerminalX",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A real terminal, with your files and an editor beside it.",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "test": "node build.mjs && electron test/run.cjs",
+    "release": "node release.mjs",
+    "app": "node build.mjs && electron-builder --mac dir --publish never -c.directories.output=local-only -c.mac.identity=- -c.mac.hardenedRuntime=false"
+  },
+  "dependencies": {
+    "node-pty": "1.1.0"
+  },
+  "devDependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-web-links": "^0.12.0",
+    "@xterm/xterm": "^6.0.0",
+    "electron": "^38.8.6",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.bterminalx.desktop",
+    "productName": "bTerminalX",
+    "copyright": "The Bitcoin Corporation Ltd",
+    "npmRebuild": false,
+    "publish": null,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "host.cjs",
+      "preload.cjs",
+      "files.cjs",
+      "git.cjs",
+      "page/**",
+      "package.json",
+      "!node_modules/node-pty/{src,deps,third_party,build,scripts,typings,binding.gyp}{,/**}",
+      "!node_modules/node-pty/prebuilds/win32-*{,/**}",
+      "!node_modules/node-addon-api{,/**}",
+      "!**/*.{map,test.js,md}"
+    ],
+    "asar": {
+      "smartUnpack": false
+    },
+    "asarUnpack": [
+      "node_modules/node-pty/prebuilds/**"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false,
+      "resetAdHocDarwinSignature": true
+    },
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "mac/icon.png",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "mac/entitlements.plist",
+      "entitlementsInherit": "mac/entitlements.plist",
+      "minimumSystemVersion": "12.0"
+    },
+    "afterPack": "mac/after-pack.cjs",
+    "extraResources": [
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "../NOTICE",
+        "to": "NOTICE.txt"
+      },
+      {
+        "from": "../licenses",
+        "to": "licenses"
+      }
+    ]
+  },
+  "license": "SEE LICENSE IN ../LICENSE"
+}

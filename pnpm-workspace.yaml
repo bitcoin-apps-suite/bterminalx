@@ -1,0 +1,5 @@
+# esbuild comes ready built.
+allowBuilds:
+  esbuild: false
+ignoredBuiltDependencies:
+  - esbuild
